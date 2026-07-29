@@ -1,5 +1,9 @@
 # REST Server (`corpus_ipc_server`)
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Axum microservice wrapping a shared `Box<dyn IpcBackend>` behind `Arc<Mutex<_>>`.
 
 ## Run

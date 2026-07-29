@@ -1,5 +1,9 @@
 # Overview
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Wiki map for **Limen-Neural/corpus-ipc**, grounded in package `main` @ `a9ccb39` and sibling stack docs (brainstem-daemon, DendriteTrader ZMQ listener).
 
 Related Devin / stack context often surfaces under trading control-plane pages (e.g. DendriteTrader signal ingestion) because strategy services consume spine traffic that shares ZMQ/JSON conventions with this crate’s models.

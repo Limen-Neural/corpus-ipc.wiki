@@ -1,5 +1,9 @@
 # Protocol Models
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Defined in `src/models.rs`. Re-exported from crate root.
 
 ## `IpcMessage`
