@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 Defined in `src/trait_def.rs`.
 
 ## `IpcBackend: Send + Sync`
@@ -25,15 +23,21 @@ Optional message-oriented API:
 - `try_receive_gradients() → Result<Option<GradientBatch>>`
 - `try_receive_traces() → Result<Option<TraceBatch>>`
 
-Not required for simple backends.
+Not required for simple backends. Implementors that speak JSON should
+decode inbound bytes with `decode_ipc_message_json` so schema versions are
+classified before a payload is used.
 
 ## `BackendType`
 
 ```rust
 pub enum BackendType {
-    Rust,              // default, always
+    #[default]
+    Rust,                        // always available
     #[cfg(feature = "zmq")]
-    ZmqIpc,
+    ZmqIpc,                      // IPC backend via ZMQ SUB socket
+    #[cfg(feature = "zmq")]
+    #[deprecated(since = "0.1.0", note = "renamed to BackendType::ZmqIpc")]
+    ZmqRuntime,                  // deprecated alias
 }
 ```
 
@@ -45,6 +49,21 @@ BackendFactory::create(backend_type) -> Box<dyn IpcBackend>
 
 Callers must still `initialize` before `process_batch`.
 
+## Deprecation aliases (#25)
+
+Finalized so downstream crates can migrate off the pre-release names without
+breaking:
+
+| Deprecated (still compiles) | Prefer |
+|-----------------------------|--------|
+| `RuntimeBackend` | `IpcBackend` |
+| `ZmqRuntimeBackend` | `ZmqIpcBackend` |
+| `BackendType::ZmqRuntime` | `BackendType::ZmqIpc` |
+
+Both the current and deprecated ZMQ selectors construct `ZmqIpcBackend`.
+Compile-time tests assert that `RustBackend` and `ZmqIpcBackend` implement
+`IpcBackend`.
+
 ## Related
 
 - [RustBackend](RustBackend)
@@ -53,6 +72,6 @@ Callers must still `initialize` before `process_batch`.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `a9ccb39` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `d99e654` (main, v0.1.0)*

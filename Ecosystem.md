@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 How `corpus-ipc` sits among Limen Neural projects.
 
 ## Stack sketch
@@ -35,15 +33,15 @@ How `corpus-ipc` sits among Limen Neural projects.
 
 | Project | Relationship to corpus-ipc |
 |---------|----------------------------|
-| **brainstem-daemon** | Optional `corpus-ipc` feature; publishes spikes; may set `CORPUS_IPC_ZMQ_READOUT_IPC` for inbound readout |
-| **DendriteTrader.jl** | Control-plane; ZMQ SUB for **trade signals** (JSON), not a Rust dep on this crate — shares “spine” mindset |
-| **neuromod** | SNN core; no IPC ownership |
+| **[brainstem-daemon](https://github.com/Limen-Neural/brainstem-daemon)** | Optional `corpus-ipc` feature; publishes spikes; may set `CORPUS_IPC_ZMQ_READOUT_IPC` for inbound readout |
+| **[DendriteTrader.jl](https://github.com/rmems/DendriteTrader.jl)** | Control-plane; ZMQ SUB for **trade signals** (JSON), not a Rust dep on this crate — shares "spine" mindset |
+| **[neuromod](https://github.com/Limen-Neural/neuromod)** | SNN core; no IPC ownership |
 | **LiquidCortex.jl** | GPU LSM; separate path |
 | **plasticity-lab** | Training; may use gradient/trace message shapes |
 
-## DendriteTrader angle (Devin / wiki context)
+## DendriteTrader angle
 
-DendriteTrader’s [ZMQ Listener](https://github.com/Limen-Neural/DendriteTrader.jl/wiki/ZMQ-Listener) documents strategy-side **signal → decision** ingestion (`tcp://localhost:5555` style endpoints, reconnect patterns). That is the **consumer control-plane** half of the story; `corpus-ipc` is the **Rust schema/transport library** half used by daemons and compute bridges.
+DendriteTrader's [ZMQ Listener](https://github.com/rmems/DendriteTrader.jl/wiki/ZMQ-Listener) documents strategy-side **signal → decision** ingestion (`tcp://localhost:5555` style endpoints, reconnect patterns). That is the **consumer control-plane** half of the story; `corpus-ipc` is the **Rust schema/transport library** half used by daemons and compute bridges.
 
 Architecture boundary (from DendriteTrader wiki):
 
@@ -58,6 +56,6 @@ Architecture boundary (from DendriteTrader wiki):
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `a9ccb39` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `d99e654` (main, v0.1.0)*

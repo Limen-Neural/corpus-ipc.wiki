@@ -2,17 +2,23 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+Workflows under `.github/workflows/` (main @ `d99e654`).
 
-## GitHub Actions (`.github/workflows/ci.yml`)
+## `ci.yml` — Build & Test
 
 | Setting | Value |
 |---------|-------|
 | Triggers | push / PR to `main` |
-| Runner | `ubuntu-latest` |
-| Toolchain | stable + clippy + rustfmt (dtolnay, SHA-pinned) |
+| Matrix | `ubuntu-latest`, `macos-latest`, `windows-latest` (`fail-fast: false`); ZeroMQ / `--all-features` jobs stay Linux-only |
+| Toolchain | Rust **1.98.1** (dtolnay, SHA-pinned; MSRV lockstep with `rust-version = "1.98.1"`) |
 
-Steps: checkout → cache registry/git → `fmt --check` → `clippy --all-targets --all-features -D warnings` → `build --all-features` → `test --all-features`.
+Steps per matrix leg: checkout → cache → `fmt --check` → `check --no-default-features` → feature-matrix checks (`server`, `zmq`) → `clippy --all-targets --all-features -- -D warnings` → feature-matrix builds/tests → assert default tree excludes HTTP and ZMQ stacks.
+
+A **Release qualification** job additionally runs fmt, clippy `--locked`, tests `--locked`, `cargo doc` with `RUSTDOCFLAGS="-D warnings"`, `cargo package --list`, and `cargo publish --dry-run` on the public artifact.
+
+## `coverage.yml` — Codecov (#37)
+
+`cargo llvm-cov` LCOV upload with the org `CODECOV_TOKEN` (slug `Limen-Neural/corpus-ipc`). Uploads are non-blocking (`fail_ci_if_error: false`). Separate from main CI per the observability split.
 
 ## Local
 
@@ -32,6 +38,6 @@ CC=gcc CXX=g++ cargo test --all-features
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `a9ccb39` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `d99e654` (main, v0.1.0)*

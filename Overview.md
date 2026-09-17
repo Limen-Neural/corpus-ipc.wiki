@@ -2,11 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-Wiki map for **Limen-Neural/corpus-ipc**, grounded in package `main` @ `a9ccb39` and sibling stack docs (brainstem-daemon, DendriteTrader ZMQ listener).
-
-Related Devin / stack context often surfaces under trading control-plane pages (e.g. DendriteTrader signal ingestion) because strategy services consume spine traffic that shares ZMQ/JSON conventions with this crate’s models.
+Wiki map for **Limen-Neural/corpus-ipc**, grounded in package `main` @ `d99e654` (v0.1.0 — first crates.io release, published 2026-09-16).
 
 ## Page Map
 
@@ -20,17 +16,26 @@ Related Devin / stack context often surfaces under trading control-plane pages (
 | [IpcBackend Trait](IpcBackend-Trait) | Backend API |
 | [RustBackend](RustBackend) | Local stub |
 | [ZmqIpcBackend](ZmqIpcBackend) | ZMQ readout |
-| [REST Server](REST-Server) | HTTP microservice |
+| [REST Server](REST-Server) | HTTP microservice (feature `server`) |
 | [Environment Variables](Environment-Variables) | Runtime contract |
 | [Errors](Errors) | Error taxonomy |
-| [Migration Rename](Migration-Rename) | Breaking API renames |
+| [Migration Rename](Migration-Rename) | Breaking API renames + deprecation aliases |
 | [Ecosystem](Ecosystem) | Sibling projects |
 | [CI and Quality](CI-and-Quality) | Quality bar |
 | [Testing](Testing) | Tests |
 | [Glossary](Glossary) | Terms |
 
+**What changed since the wiki froze (2026-07-29):** typed `StimulusBatch` +
+neuromodulator ingress messages (#30), fail-closed wire compatibility
+envelope (#38), typed `ValidationError` + protocol resource limits (#40),
+removal of the unsound `Sync` impl on the ZMQ backend (mutex-serialized
+socket ownership, #39), HTTP server stack feature-gated behind `server`
+(#35), `SpikeBatch` vs `TraceBatch` disambiguation as IPC transport types
+(#26), finalized IPC backend trait deprecation aliases (#25), Codecov
+coverage workflow (#37), and the first crates.io publication (#41).
+
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `a9ccb39` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `d99e654` (main, v0.1.0)*

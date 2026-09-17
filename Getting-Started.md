@@ -2,13 +2,11 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 ## Requirements
 
 | Requirement | Detail |
 |-------------|--------|
-| **Rust** | Stable, **edition 2024** capable |
+| **Rust** | Stable ≥ **1.98.1**, **edition 2024** capable |
 | **Default build** | No system ZeroMQ needed |
 | **Feature `zmq`** | Builds ZeroMQ via vendored C++ (`zmq-sys`); needs a working **g++/gcc** |
 
@@ -20,13 +18,27 @@ CC=gcc CXX=g++ cargo build --all-features
 
 ## Installation
 
+Published on crates.io as of **v0.1.0** (2026-09-16):
+
+```toml
+[dependencies]
+corpus-ipc = "0.1"
+
+# Optional ZMQ backend
+# corpus-ipc = { version = "0.1", features = ["zmq"] }
+
+# Optional REST service binary
+# corpus-ipc = { version = "0.1", features = ["server"] }
+```
+
+Unreleased-main option (tracks `main`, not a registry release):
+
 ```toml
 [dependencies]
 corpus-ipc = { git = "https://github.com/Limen-Neural/corpus-ipc" }
-
-# Optional ZMQ backend
-# corpus-ipc = { git = "https://github.com/Limen-Neural/corpus-ipc", features = ["zmq"] }
 ```
+
+**MSRV:** Rust ≥ 1.98.1 (`rust-version = "1.98.1"` in `Cargo.toml`).
 
 ## First Backend Call
 
@@ -50,16 +62,26 @@ fn main() -> Result<(), corpus_ipc::BackendError> {
 ## Protocol Types
 
 ```rust
-use corpus_ipc::{IpcMessage, SpikeBatch, EmbeddingBatch, NeuromodulatorSnapshot};
+use corpus_ipc::{
+    IpcMessage, SpikeBatch, EmbeddingBatch, StimulusBatch,
+    TraceBatch, NeuromodulatorSnapshot, WireCompatibility,
+};
 ```
+
+- Typed stimulus ingress: `IpcMessage::Stimuli(StimulusBatch)`
+- Typed neuromodulator ingress: `IpcMessage::Neuromodulators(NeuromodulatorSnapshot)`
+- Decode JSON through `WireCompatibility` / `decode_ipc_message_json` so
+  too-old and too-new wire versions fail closed before the payload is used.
 
 See [Protocol Models](Protocol-Models).
 
 ## REST Service
 
+The binary is feature-gated — build with `--features server`:
+
 ```bash
 CORPUS_IPC_BIND=127.0.0.1:8080 \
-  cargo run --release --features zmq --bin corpus_ipc_server
+  cargo run --release --features server --bin corpus_ipc_server
 ```
 
 Endpoints: `POST /initialize`, `/process`, `/save_state`, `/reset`. See [REST Server](REST-Server).
@@ -73,6 +95,6 @@ Endpoints: `POST /initialize`, `/process`, `/save_state`, `/reset`. See [REST Se
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `a9ccb39` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `d99e654` (main, v0.1.0)*

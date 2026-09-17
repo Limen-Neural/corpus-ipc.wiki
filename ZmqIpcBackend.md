@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 Optional ZeroMQ **SUB** backend (`src/zmq_backend.rs`, feature **`zmq`**).
 
 ## Role
@@ -43,6 +41,19 @@ Valid packet: length ≥ 8 and `(len - 8) % 4 == 0`.
 
 `get_spike_states`: each readout component `> 0.5` → `true`. This is a heuristic over activations, not explicit spike events.
 
+## Thread safety (#39)
+
+`ZmqIpcBackend` is `Send + Sync` because `IpcBackend` requires both — the
+crate does **not** `unsafe impl Sync` on the socket. The SUB socket is
+created, subscribed, and connected on the initializing thread
+(`initialize` takes `&mut self`) and then stored in a `Mutex`. Non-blocking
+receive and `reset`'s close path take that lock; dropping the backend closes
+the socket through exclusive ownership. Moving the backend to another thread
+is supported; `process_batch` takes `&mut self`, so concurrent process calls
+need an outer lock.
+
+Deprecated alias: `ZmqRuntimeBackend` (prefer `ZmqIpcBackend`).
+
 ## Lifecycle Notes
 
 - `initialize` is idempotent once connected.
@@ -56,6 +67,6 @@ Valid packet: length ≥ 8 and `(len - 8) % 4 == 0`.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `a9ccb39` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `d99e654` (main, v0.1.0)*
