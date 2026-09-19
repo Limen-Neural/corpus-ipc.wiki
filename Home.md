@@ -78,3 +78,41 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 *Package tip reference: `1835f97` (main, v0.1.0)*
 
 *Devin DeepWiki: [corpus-ipc](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/corpus-ipc?branch=main) @ `1835f97`*
+
+## Devin DeepWiki mirror
+
+Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `1835f97`, branch `main`) by **Devin (Cognition)**.
+
+- [1. Overview](deepwiki/1-Overview)
+- [1.1. Getting Started](deepwiki/1.1-Getting-Started)
+- [1.2. Architecture Overview](deepwiki/1.2-Architecture-Overview)
+- [1.3. Crate Exports and Module Map](deepwiki/1.3-Crate-Exports-and-Module-Map)
+- [2. Core Abstractions](deepwiki/2-Core-Abstractions)
+- [2.1. IpcBackend Trait](deepwiki/2.1-IpcBackend-Trait)
+- [2.2. HybridFlowBackend Trait](deepwiki/2.2-HybridFlowBackend-Trait)
+- [2.3. BackendFactory and BackendType](deepwiki/2.3-BackendFactory-and-BackendType)
+- [2.4. Error Handling](deepwiki/2.4-Error-Handling)
+- [3. Backend Implementations](deepwiki/3-Backend-Implementations)
+- [3.1. RustBackend](deepwiki/3.1-RustBackend)
+- [3.2. ZmqIpcBackend](deepwiki/3.2-ZmqIpcBackend)
+- [4. IPC Protocol and Data Models](deepwiki/4-IPC-Protocol-and-Data-Models)
+- [4.1. IpcMessage Protocol](deepwiki/4.1-IpcMessage-Protocol)
+- [4.2. Batch Data Types](deepwiki/4.2-Batch-Data-Types)
+- [4.3. NeuromodulatorSnapshot and Neuromodulator Packet](deepwiki/4.3-NeuromodulatorSnapshot-and-Neuromodulator-Packet)
+- [4.4. StimulusBatch and Runtime Ingress](deepwiki/4.4-StimulusBatch-and-Runtime-Ingress)
+- [4.5. Deserialization Hooks and Model Compat Aliases](deepwiki/4.5-Deserialization-Hooks-and-Model-Compat-Aliases)
+- [5. Validation and Wire Compatibility](deepwiki/5-Validation-and-Wire-Compatibility)
+- [5.1. Validation Framework and ProtocolLimits](deepwiki/5.1-Validation-Framework-and-ProtocolLimits)
+- [5.2. ValidationError and ValidationKind](deepwiki/5.2-ValidationError-and-ValidationKind)
+- [5.3. WireCompatibility and Envelope Decoding](deepwiki/5.3-WireCompatibility-and-Envelope-Decoding)
+- [6. corpus_ipc_server HTTP Server](deepwiki/6-corpus-ipc-server-HTTP-Server)
+- [6.1. REST API Endpoints](deepwiki/6.1-REST-API-Endpoints)
+- [6.2. Server Configuration and Deployment](deepwiki/6.2-Server-Configuration-and-Deployment)
+- [7. Build, Dependencies, and Quality Gates](deepwiki/7-Build-Dependencies-and-Quality-Gates)
+- [7.1. Cargo Features and Dependency Isolation](deepwiki/7.1-Cargo-Features-and-Dependency-Isolation)
+- [7.2. Testing Strategy](deepwiki/7.2-Testing-Strategy)
+- [7.3. CI, Coverage, and Release Qualification](deepwiki/7.3-CI-Coverage-and-Release-Qualification)
+- [8. Project History and Licensing](deepwiki/8-Project-History-and-Licensing)
+- [8.1. Naming History and Completed Renames](deepwiki/8.1-Naming-History-and-Completed-Renames)
+- [8.2. Licensing](deepwiki/8.2-Licensing)
+- [9. Glossary](deepwiki/9-Glossary)
