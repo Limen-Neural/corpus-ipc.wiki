@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Workflows under `.github/workflows/` (main @ `d99e654`).
+Workflows under `.github/workflows/` (main @ `1835f97`).
 
 ## `ci.yml` — Build & Test
 
@@ -38,6 +38,6 @@ CC=gcc CXX=g++ cargo test --all-features
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: KAI (Muse) wiki refresh*
-*Package tip reference: `d99e654` (main, v0.1.0)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `1835f97` (main, v0.1.0)*

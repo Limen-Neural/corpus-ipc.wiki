@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Wiki map for **Limen-Neural/corpus-ipc**, grounded in package `main` @ `d99e654` (v0.1.0 — first crates.io release, published 2026-09-16).
+Wiki map for **Limen-Neural/corpus-ipc**, grounded in package `main` @ `1835f97` (v0.1.0 — first crates.io release, published 2026-09-16).
 
 ## Page Map
 
@@ -36,6 +36,6 @@ coverage workflow (#37), and the first crates.io publication (#41).
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: KAI (Muse) wiki refresh*
-*Package tip reference: `d99e654` (main, v0.1.0)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `1835f97` (main, v0.1.0)*

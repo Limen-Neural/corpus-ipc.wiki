@@ -71,6 +71,8 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: KAI (Muse) wiki refresh*
-*Package tip reference: `d99e654` (main, v0.1.0)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `1835f97` (main, v0.1.0)*
+
+*Devin DeepWiki: [corpus-ipc](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/corpus-ipc?branch=main) @ `1835f97`*

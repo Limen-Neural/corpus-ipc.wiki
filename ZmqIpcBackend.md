@@ -67,6 +67,6 @@ Deprecated alias: `ZmqRuntimeBackend` (prefer `ZmqIpcBackend`).
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: KAI (Muse) wiki refresh*
-*Package tip reference: `d99e654` (main, v0.1.0)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `1835f97` (main, v0.1.0)*
