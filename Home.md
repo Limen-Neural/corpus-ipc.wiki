@@ -1,5 +1,7 @@
 # corpus-ipc
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/corpus-ipc?branch=main)
+
 ![Wiki hero](assets/hero-16x9.jpg)
 
 **Inter-Process Communication library for bridging Rust to external compute engines.**
