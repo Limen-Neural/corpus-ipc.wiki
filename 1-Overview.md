@@ -1,8 +1,8 @@
 # Overview
 
-`corpus-ipc` is the Inter-Process Communication library for bridging Rust services to external compute engines. It ships wire models (`IpcMessage` and batches), fail-closed validation and wire-version envelopes, `IpcBackend` / `RustBackend`, optional ZeroMQ SUB readout (`zmq`), and an optional **Axum 0.8** REST binary (`server`) under the **v0.2** contract.
+`corpus-ipc` is the spike and neuromodulator wire protocol and IPC transports for Limen-Neural SNN runtimes (crate description, README and `src/lib.rs` docs as of [`0ea308a`](https://github.com/Limen-Neural/corpus-ipc/commit/0ea308a)). It ships wire models (`IpcMessage` and batches), fail-closed validation and wire-version envelopes, `IpcBackend` / `RustBackend`, optional ZeroMQ SUB readout (`zmq`), and an optional **Axum 0.8** REST binary (`server`) under the **v0.2** contract.
 
-Version **0.1.0** · tip [`fcad212`](https://github.com/Limen-Neural/corpus-ipc/commit/fcad212) · MSRV **1.98.1** · edition **2024**.
+Version **0.1.0** · tip [`0ea308a`](https://github.com/Limen-Neural/corpus-ipc/commit/0ea308a) · MSRV **1.98.1** · edition **2024**.
 
 Sources: [`README.md`](https://github.com/Limen-Neural/corpus-ipc/blob/main/README.md), [`src/lib.rs`](https://github.com/Limen-Neural/corpus-ipc/blob/main/src/lib.rs), [`Cargo.toml`](https://github.com/Limen-Neural/corpus-ipc/blob/main/Cargo.toml)
 

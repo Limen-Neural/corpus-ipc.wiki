@@ -4,12 +4,12 @@
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/corpus-ipc?branch=main)
 
-**Inter-Process Communication library for bridging Rust to external compute engines: wire models, `IpcBackend` / `RustBackend`, optional ZeroMQ SUB readout (`zmq`), and an optional Axum 0.8 REST binary (`server`) under the v0.2 contract.**
+**Spike and neuromodulator wire protocol and IPC transports for Limen-Neural SNN runtimes: wire models, `IpcBackend` / `RustBackend`, optional ZeroMQ SUB readout (`zmq`), and an optional Axum 0.8 REST binary (`server`) under the v0.2 contract.**
 
 | | |
 |--|--|
 | **Version** | **0.1.0** (`Cargo.toml`; crates.io [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0)) |
-| **Tip (main)** | [`fcad212`](https://github.com/Limen-Neural/corpus-ipc/commit/fcad212) (2026-10-09) |
+| **Tip (main)** | [`0ea308a`](https://github.com/Limen-Neural/corpus-ipc/commit/0ea308a) (2026-10-15; metadata/description only, no API change) |
 | **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16) |
 | **MSRV / Edition** | **Rust 1.98.1** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
