@@ -1,5 +1,6 @@
-## corpus-ipc DeepWiki
+## corpus-ipc
 
+- [Home](Home)
 - [1. Overview](1-Overview)
 - [1.1. Getting Started](1.1-Getting-Started)
 - [1.2. Architecture Overview](1.2-Architecture-Overview)
@@ -12,6 +13,7 @@
 - [3. Backend Implementations](3-Backend-Implementations)
 - [3.1. RustBackend](3.1-RustBackend)
 - [3.2. ZmqIpcBackend](3.2-ZmqIpcBackend)
+- [3.3. ZMQ Readout Parsing and Golden Frames](3.3-ZMQ-Readout-Parsing-and-Golden-Frames)
 - [4. IPC Protocol and Data Models](4-IPC-Protocol-and-Data-Models)
 - [4.1. IpcMessage Protocol](4.1-IpcMessage-Protocol)
 - [4.2. Batch Data Types](4.2-Batch-Data-Types)
@@ -22,12 +24,15 @@
 - [5.1. Validation Framework and ProtocolLimits](5.1-Validation-Framework-and-ProtocolLimits)
 - [5.2. ValidationError and ValidationKind](5.2-ValidationError-and-ValidationKind)
 - [5.3. WireCompatibility and Envelope Decoding](5.3-WireCompatibility-and-Envelope-Decoding)
+- [5.4. Canonical Wire-v1 Encoding](5.4-Canonical-Wire-v1-Encoding)
 - [6. corpus_ipc_server HTTP Server](6-corpus-ipc-server-HTTP-Server)
 - [6.1. REST API Endpoints](6.1-REST-API-Endpoints)
 - [6.2. Server Configuration and Deployment](6.2-Server-Configuration-and-Deployment)
 - [7. Build, Dependencies, and Quality Gates](7-Build-Dependencies-and-Quality-Gates)
 - [7.1. Cargo Features and Dependency Isolation](7.1-Cargo-Features-and-Dependency-Isolation)
 - [7.2. Testing Strategy](7.2-Testing-Strategy)
+- [7.2.1. Wire-v1 Golden Test Vectors](7.2.1-Wire-v1-Golden-Test-Vectors)
+- [7.2.2. Property-Based Wire Tests](7.2.2-Property-Based-Wire-Tests)
 - [7.3. CI, Coverage, and Release Qualification](7.3-CI-Coverage-and-Release-Qualification)
 - [8. Project History and Licensing](8-Project-History-and-Licensing)
 - [8.1. Naming History and Completed Renames](8.1-Naming-History-and-Completed-Renames)

@@ -48,9 +48,21 @@ Concrete `IpcBackend` implementation utilizing a ZeroMQ SUB socket to receive bi
 A thread-safe wrapper around a `zmq::Socket` utilizing a `Mutex` to satisfy `Send` + `Sync` requirements despite ZeroMQ socket thread safety constraints [src/lib.rs:14-15]().
 * **Sources**: [src/lib.rs:14-15]()
 
-### `SharedBackend`
-An `Arc<Mutex<Box<dyn IpcBackend>>>` concurrency wrapper used by `corpus_ipc_server` to safely share backend instances across Axum request handlers [CLAUDE.md:49-49]().
-* **Sources**: [CLAUDE.md:49-49]()
+### `AppState`
+REST application state in [`src/server.rs`](https://github.com/Limen-Neural/corpus-ipc/blob/main/src/server.rs): `Mutex<Box<dyn IpcBackend>>` plus `AtomicBool` `initialized`. Replaces the older binary-local `SharedBackend` / Axum `Extension` pattern from pre-v0.2.
+* **Sources**: [`src/server.rs`](https://github.com/Limen-Neural/corpus-ipc/blob/main/src/server.rs)
+
+### `encode_canonical_ipc_message`
+Deterministic wire-v1 encoder (sorted keys, `f32` widened to `f64`, validate-first). Returns `CanonicalEncodeError` on validation or JSON failure. Spec: [`docs/wire-encoding.md`](https://github.com/Limen-Neural/corpus-ipc/blob/main/docs/wire-encoding.md).
+
+### `parse_readout_packet`
+Bounded ZMQ SUB frame parser (`i64` tick + `N×f32` LE) in `zmq_readout`. Default max floats: **1024** (`CORPUS_IPC_ZMQ_MAX_READOUT_FLOATS`).
+
+### Latest-value drain
+`ZmqIpcBackend::process_batch` policy: non-blocking recv until `EAGAIN` or **64** messages / **5 ms**, keep only the newest valid frame; `skipped_readouts()` counts superseded valid frames.
+
+### v0.2 REST contract
+Axum **0.8** HTTP surface documented in [`docs/rest-api.md`](https://github.com/Limen-Neural/corpus-ipc/blob/main/docs/rest-api.md): real status classes and `{"ok":false,"error":{"code","message"}}` errors (breaking vs 0.1 HTTP-200 soft errors).
 
 Sources: [src/lib.rs:11-31](), [src/trait_def.rs:17-98](), [CLAUDE.md:49-49]()
 
@@ -194,3 +206,10 @@ graph TD
     Validation -.-> Val
 ```
 Sources: [src/lib.rs:34-38](), [src/validation/mod.rs:48-97]()
+
+
+---
+
+## Wiki Keeper refresh note
+
+Glossary terms for canonical encoding, ZMQ readout bounds, latest-value drain, reconnect env vars, `AppState`, and the v0.2 REST contract were added/updated against main @ `fcad212`. Prefer code links under `https://github.com/Limen-Neural/corpus-ipc/blob/main/` over DeepWiki-relative paths.
