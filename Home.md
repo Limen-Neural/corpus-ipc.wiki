@@ -4,12 +4,12 @@
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/corpus-ipc?branch=main)
 
-**Spike and neuromodulator wire protocol and IPC transports for Limen-Neural SNN runtimes: wire models, `IpcBackend` / `RustBackend`, optional ZeroMQ SUB readout (`zmq`), and an optional Axum 0.8 REST binary (`server`) under the v0.2 contract.**
+**Spike and neuromodulator wire protocol and IPC transports for Limen-Neural SNN runtimes: wire models, `IpcBackend` / `RustBackend`, optional ZeroMQ binary readout and structured `IpcMessage` PUB/SUB (`zmq`), and an optional Axum 0.8 REST binary (`server`) under the v0.2 contract.**
 
 | | |
 |--|--|
 | **Version** | **0.1.0** (`Cargo.toml`; crates.io [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0)) |
-| **Tip (main)** | [`0ea308a`](https://github.com/Limen-Neural/corpus-ipc/commit/0ea308a) (2026-10-15; metadata/description only, no API change) |
+| **Tip (main)** | [`08d2f28`](https://github.com/Limen-Neural/corpus-ipc/commit/08d2f28) (2026-10-15; [#55](https://github.com/Limen-Neural/corpus-ipc/pull/55) structured ZMQ `IpcMessage` transport + `ZmqHybridFlowBackend`) |
 | **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16) |
 | **MSRV / Edition** | **Rust 1.98.1** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
@@ -19,13 +19,11 @@
 | **Repo** | https://github.com/Limen-Neural/corpus-ipc |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `fcad212` (0.1.0).** The previous wiki mirrored DeepWiki at `1835f97` (2026-09-19). The code always wins over DeepWiki and Notion.
-> - **Canonical wire-v1 encoding** (`encode_canonical_ipc_message`, `CanonicalEncodeError`, `docs/wire-encoding.md`) — deterministic sorted-key JSON; non-finite floats fail closed (#44, #45). See [5.4](5.4-Canonical-Wire-v1-Encoding).
-> - **Wire-v1 golden corpus** under `test-vectors/wire-v1/` (29 fixtures) + property tests (`tests/wire_properties.rs`) (#49, #50). See [7.2.1](7.2.1-Wire-v1-Golden-Test-Vectors) and [7.2.2](7.2.2-Property-Based-Wire-Tests).
-> - **Bounded ZMQ readout parser** (`zmq_readout::parse_readout_packet`, default cap **1024** floats) + golden LE hex under `test-vectors/zmq/` (#48). See [3.3](3.3-ZMQ-Readout-Parsing-and-Golden-Frames).
-> - **`ZmqIpcBackend` latest-value drain** — SUB `rcvhwm` 16; `process_batch` drains up to **64** messages / **5 ms**, applies only the newest valid frame; `skipped_readouts()` (#47). Reconnect via libzmq `ZMQ_RECONNECT_IVL` / `_MAX` (defaults **100 ms** / **5000 ms**) across publisher restarts (#52). See [3.2](3.2-ZmqIpcBackend).
-> - **v0.2 REST contract** on **Axum 0.8** — router in `corpus_ipc::server::router` / `AppState`; real HTTP status classes + `{"ok":false,"error":{"code","message"}}`; normative `docs/rest-api.md` ships on crates.io (#51). See [6.1](6.1-REST-API-Endpoints).
-> - **`scripts/verify.sh`** — `fast` (no C++) / `full` (needs C++ for vendored zmq) mirrors CI; `docs/compile-cost.md` (#46). See [7.3](7.3-CI-Coverage-and-Release-Qualification).
+> **Wiki refreshed to main @ `08d2f28` (0.1.0 unreleased tip).** Prior tip was `53034db` / code `0ea308a`. The code always wins over DeepWiki and Notion.
+> - **Structured ZeroMQ `IpcMessage` transport** (`ZmqMessagePublisher` / `ZmqMessageSubscriber` / `ZmqTransportConfig` / `ZmqHybridFlowBackend`, `ZmqMessageError`, `STRUCTURED_MAX_FRAME_BYTES` = 512 MiB) behind feature `zmq` (#55 / LIM-1278). See [3.4](3.4-Structured-Zmq-IpcMessage-Transport).
+> - **`BackendError::Protocol(ProtocolError)`** for unexpected inbound `IpcMessage` variants on hybrid receive (#55). See [2.4](2.4-Error-Handling).
+> - **`ZmqIpcBackend` does not implement `HybridFlowBackend`**; binary readout stays separate from structured PUB/SUB. See [2.2](2.2-HybridFlowBackend-Trait) and [3.2](3.2-ZmqIpcBackend).
+> - Earlier: canonical wire-v1, wire-v1 goldens, bounded ZMQ readout parser, latest-value drain + reconnect, v0.2 REST / Axum 0.8, `scripts/verify.sh` (see prior refresh notes on those pages).
 
 ## Start here
 
@@ -33,7 +31,7 @@
 |---------|---------------|
 | [1. Overview](1-Overview) | What the crate is, modules, feature gates |
 | [2. Core Abstractions](2-Core-Abstractions) | `IpcBackend`, `HybridFlowBackend`, factory, errors |
-| [3. Backend Implementations](3-Backend-Implementations) | `RustBackend`, `ZmqIpcBackend`, ZMQ readout parser |
+| [3. Backend Implementations](3-Backend-Implementations) | `RustBackend`, `ZmqIpcBackend`, readout parser, structured ZMQ |
 | [4. IPC Protocol and Data Models](4-IPC-Protocol-and-Data-Models) | `IpcMessage` and batch types |
 | [5. Validation and Wire Compatibility](5-Validation-and-Wire-Compatibility) | Limits, validation errors, envelope, canonical wire-v1 |
 | [6. corpus_ipc_server HTTP Server](6-corpus-ipc-server-HTTP-Server) | v0.2 REST, Axum 0.8, env / deploy |
@@ -56,7 +54,8 @@
 - [3. Backend Implementations](3-Backend-Implementations)
 - [3.1. RustBackend](3.1-RustBackend)
 - [3.2. ZmqIpcBackend](3.2-ZmqIpcBackend)
-- [3.3. ZMQ Readout Parsing and Golden Frames](3.3-ZMQ-Readout-Parsing-and-Golden-Frames) *(new)*
+- [3.3. ZMQ Readout Parsing and Golden Frames](3.3-ZMQ-Readout-Parsing-and-Golden-Frames)
+- [3.4. Structured ZeroMQ IpcMessage Transport](3.4-Structured-Zmq-IpcMessage-Transport) *(new @ 08d2f28 / #55)*
 - [4. IPC Protocol and Data Models](4-IPC-Protocol-and-Data-Models)
 - [4.1. IpcMessage Protocol](4.1-IpcMessage-Protocol)
 - [4.2. Batch Data Types](4.2-Batch-Data-Types)
@@ -67,15 +66,15 @@
 - [5.1. Validation Framework and ProtocolLimits](5.1-Validation-Framework-and-ProtocolLimits)
 - [5.2. ValidationError and ValidationKind](5.2-ValidationError-and-ValidationKind)
 - [5.3. WireCompatibility and Envelope Decoding](5.3-WireCompatibility-and-Envelope-Decoding)
-- [5.4. Canonical Wire-v1 Encoding](5.4-Canonical-Wire-v1-Encoding) *(new)*
+- [5.4. Canonical Wire-v1 Encoding](5.4-Canonical-Wire-v1-Encoding)
 - [6. corpus_ipc_server HTTP Server](6-corpus-ipc-server-HTTP-Server)
 - [6.1. REST API Endpoints](6.1-REST-API-Endpoints)
 - [6.2. Server Configuration and Deployment](6.2-Server-Configuration-and-Deployment)
 - [7. Build, Dependencies, and Quality Gates](7-Build-Dependencies-and-Quality-Gates)
 - [7.1. Cargo Features and Dependency Isolation](7.1-Cargo-Features-and-Dependency-Isolation)
 - [7.2. Testing Strategy](7.2-Testing-Strategy)
-- [7.2.1. Wire-v1 Golden Test Vectors](7.2.1-Wire-v1-Golden-Test-Vectors) *(new)*
-- [7.2.2. Property-Based Wire Tests](7.2.2-Property-Based-Wire-Tests) *(new)*
+- [7.2.1. Wire-v1 Golden Test Vectors](7.2.1-Wire-v1-Golden-Test-Vectors)
+- [7.2.2. Property-Based Wire Tests](7.2.2-Property-Based-Wire-Tests)
 - [7.3. CI, Coverage, and Release Qualification](7.3-CI-Coverage-and-Release-Qualification)
 - [8. Project History and Licensing](8-Project-History-and-Licensing)
 - [8.1. Naming History and Completed Renames](8.1-Naming-History-and-Completed-Renames)

@@ -14,6 +14,7 @@
 - [3.1. RustBackend](3.1-RustBackend)
 - [3.2. ZmqIpcBackend](3.2-ZmqIpcBackend)
 - [3.3. ZMQ Readout Parsing and Golden Frames](3.3-ZMQ-Readout-Parsing-and-Golden-Frames)
+- [3.4. Structured ZeroMQ IpcMessage Transport](3.4-Structured-Zmq-IpcMessage-Transport)
 - [4. IPC Protocol and Data Models](4-IPC-Protocol-and-Data-Models)
 - [4.1. IpcMessage Protocol](4.1-IpcMessage-Protocol)
 - [4.2. Batch Data Types](4.2-Batch-Data-Types)

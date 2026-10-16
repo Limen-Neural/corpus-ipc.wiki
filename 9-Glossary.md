@@ -41,8 +41,21 @@ Native pure-Rust backend implementation featuring a push-pull encoding strategy 
 * **Sources**: [src/lib.rs:12-12](), [src/lib.rs:65-65]()
 
 ### `ZmqIpcBackend`
-Concrete `IpcBackend` implementation utilizing a ZeroMQ SUB socket to receive binary readouts from a remote compute engine [src/lib.rs:13-15](), [src/lib.rs:74-74]().
+Concrete `IpcBackend` implementation utilizing a ZeroMQ SUB socket to receive binary readouts from a remote compute engine. Does **not** implement `HybridFlowBackend` (that is `ZmqHybridFlowBackend`).
 * **Sources**: [src/lib.rs:13-15](), [src/lib.rs:74-74]()
+
+
+### `ZmqHybridFlowBackend`
+Feature `zmq` adapter that implements `HybridFlowBackend` over `ZmqMessagePublisher` + `ZmqMessageSubscriber` (canonical JSON envelopes). Does **not** implement `IpcBackend`. Added [`08d2f28`](https://github.com/Limen-Neural/corpus-ipc/commit/08d2f28) / [#55](https://github.com/Limen-Neural/corpus-ipc/pull/55).
+* **Sources**: [`src/zmq_message/hybrid.rs`](https://github.com/Limen-Neural/corpus-ipc/blob/main/src/zmq_message/hybrid.rs)
+
+### `ZmqMessagePublisher` / `ZmqMessageSubscriber` / `ZmqTransportConfig`
+Structured ZeroMQ PUB (binds) / SUB (connects) and socket options for one canonical `WireEnvelope` of `IpcMessage` per message. Frame cap: `STRUCTURED_MAX_FRAME_BYTES` = **512 MiB**.
+* **Sources**: [`src/zmq_message/transport.rs`](https://github.com/Limen-Neural/corpus-ipc/blob/main/src/zmq_message/transport.rs)
+
+### `ProtocolError` / `BackendError::Protocol`
+Rejects an unexpected inbound `IpcMessage` variant after decode+validate without overloading transport or validation errors.
+* **Sources**: [`src/error.rs`](https://github.com/Limen-Neural/corpus-ipc/blob/main/src/error.rs)
 
 ### `ExclusiveSocket` (or `SafeSocket`)
 A thread-safe wrapper around a `zmq::Socket` utilizing a `Mutex` to satisfy `Send` + `Sync` requirements despite ZeroMQ socket thread safety constraints [src/lib.rs:14-15]().
