@@ -182,8 +182,8 @@ graph TD
         ZIB["ZmqIpcBackend"]
 
         BF -- "creates" --> IB
-        IB <|-- RB
-        IB <|-- ZIB
+        RB -- "implements" --> IB
+        ZIB -- "implements" --> IB
     end
 
     UserApp -.-> Factory

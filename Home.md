@@ -9,9 +9,9 @@
 | | |
 |--|--|
 | **Version** | **0.1.0** (`Cargo.toml`; crates.io [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0)) |
-| **Tip (main)** | [`08d2f28`](https://github.com/Limen-Neural/corpus-ipc/commit/08d2f28) (2026-10-15; [#55](https://github.com/Limen-Neural/corpus-ipc/pull/55) structured ZMQ `IpcMessage` transport + `ZmqHybridFlowBackend`) |
+| **Tip (main)** | [`6efe391`](https://github.com/Limen-Neural/corpus-ipc/commit/6efe391) (2026-10-19; [#57](https://github.com/Limen-Neural/corpus-ipc/pull/57) Rust 1.99.0, after [#58](https://github.com/Limen-Neural/corpus-ipc/pull/58) cargo-fuzz targets) |
 | **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16) |
-| **MSRV / Edition** | **Rust 1.98.1** / 2024 |
+| **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
 | **License** | MIT OR Apache-2.0 |
 | **crates.io** | https://crates.io/crates/corpus-ipc |
@@ -19,7 +19,9 @@
 | **Repo** | https://github.com/Limen-Neural/corpus-ipc |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `08d2f28` (0.1.0 unreleased tip).** Prior tip was `53034db` / code `0ea308a`. The code always wins over DeepWiki and Notion.
+> **Wiki refreshed to main @ `6efe391` (0.1.0 unreleased tip).** Prior refresh was `08d2f28`. The code always wins over DeepWiki and Notion.
+> - **Rust 1.99.0** (`rust-version` and CI toolchain, was 1.98.1; [#57](https://github.com/Limen-Neural/corpus-ipc/pull/57) / LIM-1515).
+> - **Repository-only cargo-fuzz targets** in `fuzz/` (`fuzz_ipc_message_json`, `fuzz_zmq_readout_frame`, `fuzz_zmq_message_frame`), a Linux-only `Fuzz smoke` workflow, and stable regression replay in `tests/fuzz_regressions.rs` ([#58](https://github.com/Limen-Neural/corpus-ipc/pull/58) / LIM-1277). The published crate is unchanged. See [7.2](7.2-Testing-Strategy#fuzzing) and [7.3](7.3-CI-Coverage-and-Release-Qualification#fuzz-smoke-workflow).
 > - **Structured ZeroMQ `IpcMessage` transport** (`ZmqMessagePublisher` / `ZmqMessageSubscriber` / `ZmqTransportConfig` / `ZmqHybridFlowBackend`, `ZmqMessageError`, `STRUCTURED_MAX_FRAME_BYTES` = 512 MiB) behind feature `zmq` (#55 / LIM-1278). See [3.4](3.4-Structured-Zmq-IpcMessage-Transport).
 > - **`BackendError::Protocol(ProtocolError)`** for unexpected inbound `IpcMessage` variants on hybrid receive (#55). See [2.4](2.4-Error-Handling).
 > - **`ZmqIpcBackend` does not implement `HybridFlowBackend`**; binary readout stays separate from structured PUB/SUB. See [2.2](2.2-HybridFlowBackend-Trait) and [3.2](3.2-ZmqIpcBackend).
