@@ -9,7 +9,7 @@
 | | |
 |--|--|
 | **Version** | **0.1.0** (`Cargo.toml`; crates.io [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0)) |
-| **Tip (main)** | [`5e4562b`](https://github.com/Limen-Neural/corpus-ipc/commit/5e4562b) (2026-10-21; `thiserror` 2.x dependency refresh, LIM-1451) |
+| **Tip (main)** | [`4b3b95e`](https://github.com/Limen-Neural/corpus-ipc/commit/4b3b95e) (2026-10-21; `scripts/qualify-package.sh` packaged-crate qualification, LIM-1452) |
 | **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16) |
 | **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
@@ -19,7 +19,8 @@
 | **Repo** | https://github.com/Limen-Neural/corpus-ipc |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `5e4562b` (0.1.0 unreleased tip).** Prior refresh was `6efe391`. The code always wins over DeepWiki and Notion.
+> **Wiki refreshed to main @ `4b3b95e` (0.1.0 unreleased tip).** Prior refresh was `5e4562b`.
+> - **`scripts/qualify-package.sh`** qualifies the packaged `.crate` (inventory check, extracted per-feature tests, three consumer crates, feature-boundary probes, publish dry-run; never uploads) ([`2b5e18b`](https://github.com/Limen-Neural/corpus-ipc/commit/2b5e18b)…[`4b3b95e`](https://github.com/Limen-Neural/corpus-ipc/commit/4b3b95e) / LIM-1452). It is local tooling, not a CI job. See [7.3](7.3-CI-Coverage-and-Release-Qualification). The code always wins over DeepWiki and Notion.
 > - **`thiserror` 2.x** as the direct dependency (was 1.0) with compatible lockfile updates ([`5e4562b`](https://github.com/Limen-Neural/corpus-ipc/commit/5e4562b) / LIM-1451). Error Display text, `Error::source`, and variant matches are unchanged and now pinned by unit tests in `src/error.rs`. Axum stays 0.8 and the crate version stays 0.1.0. See [2.4](2.4-Error-Handling) and [7.1](7.1-Cargo-Features-and-Dependency-Isolation).
 > - **Rust 1.99.0** (`rust-version` and CI toolchain, was 1.98.1; [#57](https://github.com/Limen-Neural/corpus-ipc/pull/57) / LIM-1515).
 > - **Repository-only cargo-fuzz targets** in `fuzz/` (`fuzz_ipc_message_json`, `fuzz_zmq_readout_frame`, `fuzz_zmq_message_frame`), a Linux-only `Fuzz smoke` workflow, and stable regression replay in `tests/fuzz_regressions.rs` ([#58](https://github.com/Limen-Neural/corpus-ipc/pull/58) / LIM-1277). The published crate is unchanged. See [7.2](7.2-Testing-Strategy#fuzzing) and [7.3](7.3-CI-Coverage-and-Release-Qualification#fuzz-smoke-workflow).

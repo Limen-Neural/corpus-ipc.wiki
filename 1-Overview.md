@@ -2,7 +2,7 @@
 
 `corpus-ipc` is the spike and neuromodulator wire protocol and IPC transports for Limen-Neural SNN runtimes (crate description, README and `src/lib.rs` docs as of [`08d2f28`](https://github.com/Limen-Neural/corpus-ipc/commit/08d2f28)). It ships wire models (`IpcMessage` and batches), fail-closed validation and wire-version envelopes, `IpcBackend` / `RustBackend`, optional ZeroMQ binary SUB readout **and** structured `IpcMessage` PUB/SUB (`zmq`, [#55](https://github.com/Limen-Neural/corpus-ipc/pull/55)), and an optional **Axum 0.8** REST binary (`server`) under the **v0.2** contract.
 
-Version **0.1.0** · tip [`5e4562b`](https://github.com/Limen-Neural/corpus-ipc/commit/5e4562b) · MSRV **1.99.0** · edition **2024**.
+Version **0.1.0** · tip [`4b3b95e`](https://github.com/Limen-Neural/corpus-ipc/commit/4b3b95e) · MSRV **1.99.0** · edition **2024**.
 
 Sources: [`README.md`](https://github.com/Limen-Neural/corpus-ipc/blob/main/README.md), [`src/lib.rs`](https://github.com/Limen-Neural/corpus-ipc/blob/main/src/lib.rs), [`Cargo.toml`](https://github.com/Limen-Neural/corpus-ipc/blob/main/Cargo.toml)
 
