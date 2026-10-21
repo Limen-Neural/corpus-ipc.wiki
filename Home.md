@@ -9,7 +9,7 @@
 | | |
 |--|--|
 | **Version** | **0.1.0** (`Cargo.toml`; crates.io [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0)) |
-| **Tip (main)** | [`6efe391`](https://github.com/Limen-Neural/corpus-ipc/commit/6efe391) (2026-10-19; [#57](https://github.com/Limen-Neural/corpus-ipc/pull/57) Rust 1.99.0, after [#58](https://github.com/Limen-Neural/corpus-ipc/pull/58) cargo-fuzz targets) |
+| **Tip (main)** | [`5e4562b`](https://github.com/Limen-Neural/corpus-ipc/commit/5e4562b) (2026-10-21; `thiserror` 2.x dependency refresh, LIM-1451) |
 | **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16) |
 | **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
@@ -19,7 +19,8 @@
 | **Repo** | https://github.com/Limen-Neural/corpus-ipc |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `6efe391` (0.1.0 unreleased tip).** Prior refresh was `08d2f28`. The code always wins over DeepWiki and Notion.
+> **Wiki refreshed to main @ `5e4562b` (0.1.0 unreleased tip).** Prior refresh was `6efe391`. The code always wins over DeepWiki and Notion.
+> - **`thiserror` 2.x** as the direct dependency (was 1.0) with compatible lockfile updates ([`5e4562b`](https://github.com/Limen-Neural/corpus-ipc/commit/5e4562b) / LIM-1451). Error Display text, `Error::source`, and variant matches are unchanged and now pinned by unit tests in `src/error.rs`. Axum stays 0.8 and the crate version stays 0.1.0. See [2.4](2.4-Error-Handling) and [7.1](7.1-Cargo-Features-and-Dependency-Isolation).
 > - **Rust 1.99.0** (`rust-version` and CI toolchain, was 1.98.1; [#57](https://github.com/Limen-Neural/corpus-ipc/pull/57) / LIM-1515).
 > - **Repository-only cargo-fuzz targets** in `fuzz/` (`fuzz_ipc_message_json`, `fuzz_zmq_readout_frame`, `fuzz_zmq_message_frame`), a Linux-only `Fuzz smoke` workflow, and stable regression replay in `tests/fuzz_regressions.rs` ([#58](https://github.com/Limen-Neural/corpus-ipc/pull/58) / LIM-1277). The published crate is unchanged. See [7.2](7.2-Testing-Strategy#fuzzing) and [7.3](7.3-CI-Coverage-and-Release-Qualification#fuzz-smoke-workflow).
 > - **Structured ZeroMQ `IpcMessage` transport** (`ZmqMessagePublisher` / `ZmqMessageSubscriber` / `ZmqTransportConfig` / `ZmqHybridFlowBackend`, `ZmqMessageError`, `STRUCTURED_MAX_FRAME_BYTES` = 512 MiB) behind feature `zmq` (#55 / LIM-1278). See [3.4](3.4-Structured-Zmq-IpcMessage-Transport).
