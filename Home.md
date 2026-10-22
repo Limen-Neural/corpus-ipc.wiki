@@ -19,7 +19,8 @@
 | **Repo** | https://github.com/Limen-Neural/corpus-ipc |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `4b3b95e` (0.1.0 unreleased tip).** Prior refresh was `5e4562b`.
+> **Wiki refreshed to main @ `60d8fe3` (0.1.0 unreleased tip).** Prior refresh was `4b3b95e`.
+> - **Python and Julia wire-v1 conformance harnesses** in `conformance/` read the hashed golden corpus and check the same decode, `f32` normalization, `neuron_id` alias, and negative outcomes as the Rust vector tests; a separate Linux CI job `wire-v1-conformance` runs them on Python 3.15 and Julia 1.13 ([#59](https://github.com/Limen-Neural/corpus-ipc/pull/59) / LIM-1327). They are not part of the crate build. See [7.2.1](7.2.1-Wire-v1-Golden-Test-Vectors#cross-language-conformance-python-and-julia) and [7.3](7.3-CI-Coverage-and-Release-Qualification#wire-v1-conformance-job).
 > - **`scripts/qualify-package.sh`** qualifies the packaged `.crate` (inventory check, extracted per-feature tests, three consumer crates, feature-boundary probes, publish dry-run; never uploads) ([`2b5e18b`](https://github.com/Limen-Neural/corpus-ipc/commit/2b5e18b)…[`4b3b95e`](https://github.com/Limen-Neural/corpus-ipc/commit/4b3b95e) / LIM-1452). It is local tooling, not a CI job. See [7.3](7.3-CI-Coverage-and-Release-Qualification). The code always wins over DeepWiki and Notion.
 > - **`thiserror` 2.x** as the direct dependency (was 1.0) with compatible lockfile updates ([`5e4562b`](https://github.com/Limen-Neural/corpus-ipc/commit/5e4562b) / LIM-1451). Error Display text, `Error::source`, and variant matches are unchanged and now pinned by unit tests in `src/error.rs`. Axum stays 0.8 and the crate version stays 0.1.0. See [2.4](2.4-Error-Handling) and [7.1](7.1-Cargo-Features-and-Dependency-Isolation).
 > - **Rust 1.99.0** (`rust-version` and CI toolchain, was 1.98.1; [#57](https://github.com/Limen-Neural/corpus-ipc/pull/57) / LIM-1515).
