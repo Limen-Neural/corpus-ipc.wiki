@@ -8,9 +8,9 @@
 
 | | |
 |--|--|
-| **Version** | **0.1.0** (`Cargo.toml`; crates.io [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0)) |
-| **Tip (main)** | [`4b3b95e`](https://github.com/Limen-Neural/corpus-ipc/commit/4b3b95e) (2026-10-21; `scripts/qualify-package.sh` packaged-crate qualification, LIM-1452) |
-| **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16) |
+| **Version** | **0.2.0** on main (`Cargo.toml`, CHANGELOG `[0.2.0] - 2026-10-24`, [#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)). crates.io still lists only [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0) as of 2026-10-24. |
+| **Tip (main)** | [`5cfc4ca`](https://github.com/Limen-Neural/corpus-ipc/commit/5cfc4ca) (2026-10-24; prepare 0.2.0 for crates.io, [#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)) |
+| **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16); no `v0.2.0` tag yet |
 | **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
 | **License** | MIT OR Apache-2.0 |
@@ -19,10 +19,12 @@
 | **Repo** | https://github.com/Limen-Neural/corpus-ipc |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `60d8fe3` (0.1.0 unreleased tip).** Prior refresh was `4b3b95e`.
+> **Wiki refreshed to main @ `5cfc4ca` (0.2.0 release prep, not yet published).** Prior refresh was `60d8fe3`.
+> - **Version 0.2.0** in `Cargo.toml` and the CHANGELOG (`[0.2.0] - 2026-10-24`, compare links for `v0.1.0...v0.2.0`), README install snippets now `"0.2"`, and docs.rs now builds with `all-features = true` so the `zmq` and `server` APIs are documented ([#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)). The crates.io upload and `v0.2.0` tag had not happened at this refresh. See [1.1](1.1-Getting-Started) and [7.1](7.1-Cargo-Features-and-Dependency-Isolation).
+> - **libzmq crash fixes for the `zmq` feature** ([#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)): every socket now uses one process-wide libzmq context (private `src/zmq_context.rs`), and on Linux a new `build.rs` compiles `src/zmq_api_lock.cpp` and links it with `-Wl,--wrap` so socket create, close, connect, bind, unbind, disconnect, set/get option and `zmq_ctx_set` run under one recursive mutex (send and recv stay unlocked). CI, coverage, fuzz, and `scripts/verify.sh` compile vendored libzmq 4.3.4 through `scripts/cxx-libzmq-pipefix.sh`, which patches the `pipe.cpp` shutdown double-free (libzmq#4806) and 64-byte-aligns `yqueue.hpp` chunks. See [3.2](3.2-ZmqIpcBackend#concurrency), [3.4](3.4-Structured-Zmq-IpcMessage-Transport), and [7.3](7.3-CI-Coverage-and-Release-Qualification#patched-libzmq-c-driver).
 > - **Python and Julia wire-v1 conformance harnesses** in `conformance/` read the hashed golden corpus and check the same decode, `f32` normalization, `neuron_id` alias, and negative outcomes as the Rust vector tests; a separate Linux CI job `wire-v1-conformance` runs them on Python 3.15 and Julia 1.13 ([#59](https://github.com/Limen-Neural/corpus-ipc/pull/59) / LIM-1327). They are not part of the crate build. See [7.2.1](7.2.1-Wire-v1-Golden-Test-Vectors#cross-language-conformance-python-and-julia) and [7.3](7.3-CI-Coverage-and-Release-Qualification#wire-v1-conformance-job).
 > - **`scripts/qualify-package.sh`** qualifies the packaged `.crate` (inventory check, extracted per-feature tests, three consumer crates, feature-boundary probes, publish dry-run; never uploads) ([`2b5e18b`](https://github.com/Limen-Neural/corpus-ipc/commit/2b5e18b)…[`4b3b95e`](https://github.com/Limen-Neural/corpus-ipc/commit/4b3b95e) / LIM-1452). It is local tooling, not a CI job. See [7.3](7.3-CI-Coverage-and-Release-Qualification). The code always wins over DeepWiki and Notion.
-> - **`thiserror` 2.x** as the direct dependency (was 1.0) with compatible lockfile updates ([`5e4562b`](https://github.com/Limen-Neural/corpus-ipc/commit/5e4562b) / LIM-1451). Error Display text, `Error::source`, and variant matches are unchanged and now pinned by unit tests in `src/error.rs`. Axum stays 0.8 and the crate version stays 0.1.0. See [2.4](2.4-Error-Handling) and [7.1](7.1-Cargo-Features-and-Dependency-Isolation).
+> - **`thiserror` 2.x** as the direct dependency (was 1.0) with compatible lockfile updates ([`5e4562b`](https://github.com/Limen-Neural/corpus-ipc/commit/5e4562b) / LIM-1451). Error Display text, `Error::source`, and variant matches are unchanged and now pinned by unit tests in `src/error.rs`. Axum stays 0.8. See [2.4](2.4-Error-Handling) and [7.1](7.1-Cargo-Features-and-Dependency-Isolation).
 > - **Rust 1.99.0** (`rust-version` and CI toolchain, was 1.98.1; [#57](https://github.com/Limen-Neural/corpus-ipc/pull/57) / LIM-1515).
 > - **Repository-only cargo-fuzz targets** in `fuzz/` (`fuzz_ipc_message_json`, `fuzz_zmq_readout_frame`, `fuzz_zmq_message_frame`), a Linux-only `Fuzz smoke` workflow, and stable regression replay in `tests/fuzz_regressions.rs` ([#58](https://github.com/Limen-Neural/corpus-ipc/pull/58) / LIM-1277). The published crate is unchanged. See [7.2](7.2-Testing-Strategy#fuzzing) and [7.3](7.3-CI-Coverage-and-Release-Qualification#fuzz-smoke-workflow).
 > - **Structured ZeroMQ `IpcMessage` transport** (`ZmqMessagePublisher` / `ZmqMessageSubscriber` / `ZmqTransportConfig` / `ZmqHybridFlowBackend`, `ZmqMessageError`, `STRUCTURED_MAX_FRAME_BYTES` = 512 MiB) behind feature `zmq` (#55 / LIM-1278). See [3.4](3.4-Structured-Zmq-IpcMessage-Transport).
