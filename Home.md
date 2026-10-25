@@ -8,8 +8,8 @@
 
 | | |
 |--|--|
-| **Version** | **0.2.0** on main (`Cargo.toml`, CHANGELOG `[0.2.0] - 2026-10-24`, [#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)). crates.io still lists only [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0) as of 2026-10-24. |
-| **Tip (main)** | [`5cfc4ca`](https://github.com/Limen-Neural/corpus-ipc/commit/5cfc4ca) (2026-10-24; prepare 0.2.0 for crates.io, [#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)) |
+| **Version** | **0.2.0** on main (`Cargo.toml`, CHANGELOG `[0.2.0] - 2026-10-24`, [#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)). crates.io still lists only [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0) as of 2026-10-25. |
+| **Tip (main)** | [`62be2ae`](https://github.com/Limen-Neural/corpus-ipc/commit/62be2ae) (2026-10-25; prepare 0.2.0: CHANGELOG MSRV note and docs.rs comment, Refs #43 / LIM-1547) |
 | **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16); no `v0.2.0` tag yet |
 | **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
@@ -19,7 +19,8 @@
 | **Repo** | https://github.com/Limen-Neural/corpus-ipc |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `5cfc4ca` (0.2.0 release prep, not yet published).** Prior refresh was `60d8fe3`.
+> **Wiki refreshed to main @ `62be2ae` (0.2.0 release prep, not yet published).** Prior refresh was `5cfc4ca`.
+> - **[`62be2ae`](https://github.com/Limen-Neural/corpus-ipc/commit/62be2ae)** (no code change): the 0.2.0 CHANGELOG now records the MSRV move to Rust 1.99.0 (0.1.0 required 1.98.1; LIM-1515) and says "Wire version stays 1" instead of "crate version stays 0.1.0"; the `Cargo.toml` docs.rs comment notes docs.rs passes `--cfg docsrs`. The commit says no tag or publish. See [7.1](7.1-Cargo-Features-and-Dependency-Isolation#docsrs).
 > - **Version 0.2.0** in `Cargo.toml` and the CHANGELOG (`[0.2.0] - 2026-10-24`, compare links for `v0.1.0...v0.2.0`), README install snippets now `"0.2"`, and docs.rs now builds with `all-features = true` so the `zmq` and `server` APIs are documented ([#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)). The crates.io upload and `v0.2.0` tag had not happened at this refresh. See [1.1](1.1-Getting-Started) and [7.1](7.1-Cargo-Features-and-Dependency-Isolation).
 > - **libzmq crash fixes for the `zmq` feature** ([#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)): every socket now uses one process-wide libzmq context (private `src/zmq_context.rs`), and on Linux a new `build.rs` compiles `src/zmq_api_lock.cpp` and links it with `-Wl,--wrap` so socket create, close, connect, bind, unbind, disconnect, set/get option and `zmq_ctx_set` run under one recursive mutex (send and recv stay unlocked). CI, coverage, fuzz, and `scripts/verify.sh` compile vendored libzmq 4.3.4 through `scripts/cxx-libzmq-pipefix.sh`, which patches the `pipe.cpp` shutdown double-free (libzmq#4806) and 64-byte-aligns `yqueue.hpp` chunks. See [3.2](3.2-ZmqIpcBackend#concurrency), [3.4](3.4-Structured-Zmq-IpcMessage-Transport), and [7.3](7.3-CI-Coverage-and-Release-Qualification#patched-libzmq-c-driver).
 > - **Python and Julia wire-v1 conformance harnesses** in `conformance/` read the hashed golden corpus and check the same decode, `f32` normalization, `neuron_id` alias, and negative outcomes as the Rust vector tests; a separate Linux CI job `wire-v1-conformance` runs them on Python 3.15 and Julia 1.13 ([#59](https://github.com/Limen-Neural/corpus-ipc/pull/59) / LIM-1327). They are not part of the crate build. See [7.2.1](7.2.1-Wire-v1-Golden-Test-Vectors#cross-language-conformance-python-and-julia) and [7.3](7.3-CI-Coverage-and-Release-Qualification#wire-v1-conformance-job).
