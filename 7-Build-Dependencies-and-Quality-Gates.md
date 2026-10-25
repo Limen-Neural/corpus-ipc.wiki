@@ -2,7 +2,7 @@
 
 - MSRV **1.99.0**, edition **2024**, crate version **0.2.0** (release prep, [#62](https://github.com/Limen-Neural/corpus-ipc/pull/62))
 - Optional stacks: `zmq` (`zmq` 0.10, vendored via `zmq-sys`), `server` (**Axum 0.8** + Tokio)
-- Packaging `include` lists Rust sources, `src/zmq_api_lock.cpp`, `build.rs`, README, CHANGELOG, licenses, `docs/wire-encoding.md`, `docs/rest-api.md`
+- Packaging `include` lists Rust sources, README, CHANGELOG, licenses, `docs/wire-encoding.md`, `docs/rest-api.md`
 - Quality: GitHub Actions CI, Linux-only `Fuzz smoke` workflow (#58), Codecov, Codacy config, local `scripts/verify.sh` and `scripts/fuzz-smoke.sh`
 
 ## Child pages
