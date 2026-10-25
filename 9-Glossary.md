@@ -148,8 +148,8 @@ Configuration namespace including `CORPUS_IPC_BACKEND_TYPE`, `CORPUS_IPC_BIND`, 
 * **Sources**: [CLAUDE.md:40-40]()
 
 ### `thalamic-relay` and `brainstem-daemon`
-Downstream systems bridged by `corpus-ipc`: `thalamic-relay` handles sensory/safety input, while `brainstem-daemon` runs the SNN compute engine [CLAUDE.md:53-59]().
-* **Sources**: [CLAUDE.md:53-59]()
+Downstream systems bridged by `corpus-ipc`: `thalamic-relay` handles sensory/safety input, while `brainstem-daemon` runs the SNN compute engine [CLAUDE.md:113-119](https://github.com/Limen-Neural/corpus-ipc/blob/main/CLAUDE.md). Since [#66](https://github.com/Limen-Neural/corpus-ipc/pull/66) the README no longer names them.
+* **Sources**: [CLAUDE.md:113-119](https://github.com/Limen-Neural/corpus-ipc/blob/main/CLAUDE.md)
 
 ### `SynapticDistill.jl`
 External Julia-based SNN training repository whose in-memory training types (`SpikeBatch`, `TraceBatch`) share names with `corpus-ipc` wire types, mitigated via `Ipc*` aliases [CLAUDE.md:63-67]().

@@ -9,7 +9,7 @@
 | | |
 |--|--|
 | **Version** | **0.2.0** on main (`Cargo.toml`, CHANGELOG `[0.2.0] - 2026-10-24`, [#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)). crates.io still lists only [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0) as of 2026-10-25. |
-| **Tip (main)** | [`0a5b6a5`](https://github.com/Limen-Neural/corpus-ipc/commit/0a5b6a5) (2026-10-25; [#65](https://github.com/Limen-Neural/corpus-ipc/pull/65): drop the libzmq API lock and fix the README badges, Refs #43 / LIM-1547) |
+| **Tip (main)** | [`b460c5b`](https://github.com/Limen-Neural/corpus-ipc/commit/b460c5b) (2026-10-25; [#66](https://github.com/Limen-Neural/corpus-ipc/pull/66): README ingress section made consumer-neutral, Refs #43 / LIM-1547) |
 | **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16); no `v0.2.0` tag yet |
 | **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
@@ -19,7 +19,8 @@
 | **Repo** | https://github.com/Limen-Neural/corpus-ipc |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `0a5b6a5` (0.2.0 release prep, not yet published).** Prior refresh was `62be2ae`.
+> **Wiki refreshed to main @ `b460c5b` (0.2.0 release prep, not yet published).** Prior refresh was `0a5b6a5`.
+> - **[#66](https://github.com/Limen-Neural/corpus-ipc/pull/66) ([`b460c5b`](https://github.com/Limen-Neural/corpus-ipc/commit/b460c5b))** (docs only, no API or wire change): the README "Stimulus and neuromodulator ingress" section no longer names downstream repositories or draws their pipeline; it states that a producer encodes with `encode_canonical_ipc_message` and a consumer decodes with `decode_ipc_message_json`. The 0.2.0 CHANGELOG notes the change. See [4.4](4.4-StimulusBatch-and-Runtime-Ingress).
 > - **[#65](https://github.com/Limen-Neural/corpus-ipc/pull/65) ([`0a5b6a5`](https://github.com/Limen-Neural/corpus-ipc/commit/0a5b6a5))**: removed `build.rs` and `src/zmq_api_lock.cpp` (and their `include` entries) because a dependency's link args never reach downstream binaries and the script failed on clang-only Linux hosts; the shared process-wide context stays. README badges now show the live Codacy grade, Qlty maintainability, and CodeRabbit reviews instead of static placeholders. See [7.1](7.1-Cargo-Features-and-Dependency-Isolation#no-build-script).
 > - **[#64](https://github.com/Limen-Neural/corpus-ipc/pull/64) ([`1820b1a`](https://github.com/Limen-Neural/corpus-ipc/commit/1820b1a))**: shipped `Cargo.lock` moves to `tokio` 1.54.1 (1.54.0 yanked for RUSTSEC-2026-0384); the 0.2.0 CHANGELOG and a new README section record the vendored libzmq 4.3.4 known issue and that `scripts/cxx-libzmq-pipefix.sh` is repository-only and rewrites the shared registry copy of `zeromq-src`. See [7.3](7.3-CI-Coverage-and-Release-Qualification#patched-libzmq-c-driver).
 > - **[`62be2ae`](https://github.com/Limen-Neural/corpus-ipc/commit/62be2ae)** (no code change): the 0.2.0 CHANGELOG now records the MSRV move to Rust 1.99.0 (0.1.0 required 1.98.1; LIM-1515) and says "Wire version stays 1" instead of "crate version stays 0.1.0"; the `Cargo.toml` docs.rs comment notes docs.rs passes `--cfg docsrs`. The commit says no tag or publish. See [7.1](7.1-Cargo-Features-and-Dependency-Isolation#docsrs).
