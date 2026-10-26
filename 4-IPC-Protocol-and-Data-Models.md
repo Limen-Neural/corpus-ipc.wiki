@@ -14,7 +14,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-`corpus-ipc` serves as the authoritative owner of the wire protocol and data schemas used for communication between Rust-based services (such as `thalamic-relay` and `brainstem-daemon`) and external compute engines [src/models/mod.rs:3-5](). This page provides a high-level overview of the `IpcMessage` envelope, typed batch payloads, metadata structures, and configuration types defined in `src/models/` [src/models/mod.rs:3-46](). 
+`corpus-ipc` serves as the authoritative owner of the wire protocol and data schemas used for communication between Rust-based services and external compute engines [src/models/mod.rs:3-5](). Since [#68](https://github.com/Limen-Neural/corpus-ipc/pull/68) ([`18a5a29`](https://github.com/Limen-Neural/corpus-ipc/commit/18a5a29), LIM-1547) the shipped README and rustdoc name no sibling repositories; only the contributor notes in `CLAUDE.md` still name `thalamic-relay` and `brainstem-daemon` as the producer and consumer. This page provides a high-level overview of the `IpcMessage` envelope, typed batch payloads, metadata structures, and configuration types defined in `src/models/` [src/models/mod.rs:3-46](). 
 
 For implementation details, refer to the following child pages:
 - [IpcMessage Protocol](#4.1)
@@ -39,7 +39,7 @@ Sources: `[src/models/message.rs:13-73]()`
 
 ## Batch Data Types
 
-Data flows across the IPC boundary in structured batches designed for efficient multi-stream routing and session isolation [src/models/mod.rs:6-24](). These wire types are distinct from training-facing structs in SynapticDistill.jl to avoid cross-repository schema coupling [src/models/mod.rs:6-24]().
+Data flows across the IPC boundary in structured batches designed for efficient multi-stream routing and session isolation [src/models/mod.rs:6-24](). These wire types are distinct from in-memory training batches that other libraries also call `SpikeBatch` / `TraceBatch` (spike-train arrays, unstructured e-prop traces), and the two definitions must not be merged [src/models/mod.rs:6-24](). `CLAUDE.md` names `SynapticDistill.jl` as the library in question; the rustdoc no longer does.
 
 ### Data Flow Diagram: Natural Language to Code Entity
 The following diagram maps high-level conceptual entities to their corresponding Rust implementations in `src/models/`.
@@ -84,7 +84,7 @@ Sources: `[src/models/message.rs:42-44]`, `[src/models/mod.rs:42]()`
 
 ## StimulusBatch and Runtime Ingress
 
-Continuous runtime stimuli are handled by the domain-neutral `StimulusBatch` wire type [src/models/message.rs:38-41](). It supports variable-width channels and optional `valid_mask` semantics, replacing bespoke UDP or JSON packets exchanged between components like `thalamic-relay` and `brainstem-daemon` [src/models/message.rs:38-41]().
+Continuous runtime stimuli are handled by the domain-neutral `StimulusBatch` wire type [src/models/message.rs:38-41](). It supports variable-width channels and optional `valid_mask` semantics, replacing consumers' ad-hoc payloads such as a flat UDP JSON message or a private ingress packet struct [src/models/stimulus.rs]().
 
 For structural details and valid-mask behaviors, see [StimulusBatch and Runtime Ingress](#4.4).
 

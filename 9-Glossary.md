@@ -88,7 +88,7 @@ Top-level tagged serde enum representing structured hybrid-flow payloads (`Stimu
 * **Sources**: [src/models/mod.rs:40-40]()
 
 ### `SpikeBatch` and `IpcSpikeBatch`
-IPC wire payloads containing session ID, batch ID, and timestamped `SpikeEvent` records [src/models/mod.rs:43-43](). The alias `IpcSpikeBatch` prevents namespace collisions with `SynapticDistill.jl`.
+IPC wire payloads containing session ID, batch ID, and timestamped `SpikeEvent` records [src/models/mod.rs:43-43](). The alias `IpcSpikeBatch` prevents name collisions with training-side `SpikeBatch` types.
 * **Sources**: [src/models/mod.rs:43-43]()
 
 ### `TraceBatch` and `IpcTraceBatch`
@@ -96,7 +96,7 @@ IPC wire payloads containing session ID, batch ID, and typed `TraceData` rows [s
 * **Sources**: [src/models/mod.rs:45-45]()
 
 ### `StimulusBatch`
-Domain-neutral wire type carrying input values and an optional `valid_mask` vector, replacing bespoke UDP/JSON packets between `thalamic-relay` and `brainstem-daemon` [src/models/mod.rs:44-44]().
+Domain-neutral wire type carrying input values and an optional `valid_mask` vector, replacing consumers' bespoke UDP JSON messages or private ingress packet structs [src/models/mod.rs:44-44]().
 * **Sources**: [src/models/mod.rs:44-44]()
 
 ### `valid_mask`
@@ -148,12 +148,12 @@ Configuration namespace including `CORPUS_IPC_BACKEND_TYPE`, `CORPUS_IPC_BIND`, 
 * **Sources**: [CLAUDE.md:40-40]()
 
 ### `thalamic-relay` and `brainstem-daemon`
-Downstream systems bridged by `corpus-ipc`: `thalamic-relay` handles sensory/safety input, while `brainstem-daemon` runs the SNN compute engine [CLAUDE.md:113-119](https://github.com/Limen-Neural/corpus-ipc/blob/main/CLAUDE.md). Since [#66](https://github.com/Limen-Neural/corpus-ipc/pull/66) the README no longer names them.
+Downstream systems bridged by `corpus-ipc`: `thalamic-relay` handles sensory/safety input, while `brainstem-daemon` runs the SNN compute engine [CLAUDE.md:113-119](https://github.com/Limen-Neural/corpus-ipc/blob/main/CLAUDE.md). Since [#66](https://github.com/Limen-Neural/corpus-ipc/pull/66) the README, and since [#68](https://github.com/Limen-Neural/corpus-ipc/pull/68) the rustdoc, no longer name them; only `CLAUDE.md` does.
 * **Sources**: [CLAUDE.md:113-119](https://github.com/Limen-Neural/corpus-ipc/blob/main/CLAUDE.md)
 
 ### `SynapticDistill.jl`
-External Julia-based SNN training repository whose in-memory training types (`SpikeBatch`, `TraceBatch`) share names with `corpus-ipc` wire types, mitigated via `Ipc*` aliases [CLAUDE.md:63-67]().
-* **Sources**: [CLAUDE.md:63-67]()
+External Julia-based SNN training repository whose in-memory training types (`SpikeBatch`, `TraceBatch`) share names with `corpus-ipc` wire types, mitigated via `Ipc*` aliases [CLAUDE.md:125-127](). Since #68 only `CLAUDE.md` names it; the README and rustdoc describe the collision generically.
+* **Sources**: [CLAUDE.md:125-127]()
 
 ### Feature Flags (`zmq`, `server`)
 Cargo feature flags enabling ZeroMQ support (`zmq`) and the Axum REST microservice (`server`), keeping core dependencies lean [src/lib.rs:17-31]().
