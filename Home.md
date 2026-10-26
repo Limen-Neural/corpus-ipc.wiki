@@ -9,7 +9,7 @@
 | | |
 |--|--|
 | **Version** | **0.2.0** on main (`Cargo.toml`, CHANGELOG `[0.2.0] - 2026-10-24`, [#62](https://github.com/Limen-Neural/corpus-ipc/pull/62)). crates.io still lists only [v0.1.0](https://crates.io/crates/corpus-ipc/0.1.0) as of 2026-10-25. |
-| **Tip (main)** | [`b460c5b`](https://github.com/Limen-Neural/corpus-ipc/commit/b460c5b) (2026-10-25; [#66](https://github.com/Limen-Neural/corpus-ipc/pull/66): README ingress section made consumer-neutral, Refs #43 / LIM-1547) |
+| **Tip (main)** | [`dd73547`](https://github.com/Limen-Neural/corpus-ipc/commit/dd73547) (2026-10-25; [#67](https://github.com/Limen-Neural/corpus-ipc/pull/67): two timing races removed from live-socket ZMQ tests, tests only, Refs #43 / LIM-1547) |
 | **Latest git tag / release** | [v0.1.0](https://github.com/Limen-Neural/corpus-ipc/releases/tag/v0.1.0) (published 2026-09-16); no `v0.2.0` tag yet |
 | **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `zmq`, `server` |
